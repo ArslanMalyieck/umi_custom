@@ -18,6 +18,15 @@ PACKAGED_REPORTS = [
 	"VAT UMI Summary",
 	"aw Material Landed Cost Breakdown",
 	"Raw Material Landed Cost Breakdown",
+	"BS",
+	"Cash And Bank",
+	"Income Statement",
+	"LCV Stock Ledger",
+	"Project Gross Margin",
+	"Project Wise Gross Profit",
+	"Purchase & Payment Report",
+	"Sales & Collections",
+	"Villa Test",
 ]
 
 PACKAGED_DOCTYPES = [
