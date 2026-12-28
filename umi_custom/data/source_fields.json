@@ -1,0 +1,60 @@
+{
+ "Address": [
+  "address_in_arabic"
+ ],
+ "Opening Invoice Creation Tool Item": [
+  "invoice_date",
+  "supplier_invoice_no"
+ ],
+ "Sales Order": [
+  "type",
+  "attn",
+  "agreement_amount_in_company_currency",
+  "agreement_amount"
+ ],
+ "Sales Order Item": [
+  "project_name",
+  "section_break_is8a",
+  "finished_pax",
+  "attribute_grade",
+  "attribute_length",
+  "pcs",
+  "steel_mill",
+  "weightmeter_kg",
+  "order_qty",
+  "cif_filo_jeddah_unit_price",
+  "custom_duty",
+  "conversion_fee",
+  "specification",
+  "unit_weight",
+  "qty_per_bundle",
+  "total_bundles",
+  "remarks",
+  "attribute_raw_material"
+ ],
+ "Company": [
+  "company_name_in_arabic"
+ ],
+ "Delivery Note": [
+  "destination"
+ ],
+ "Delivery Note Item": [
+  "quantity_per_bundle",
+  "total_bundles"
+ ],
+ "Item": [
+  "custom_quantity_per_bundle"
+ ],
+ "Purchase Receipt Item": [
+  "quantity_per_bundle",
+  "total_bundles"
+ ],
+ "Stock Entry Detail": [
+  "item_weight_details_section",
+  "weight_per_unit",
+  "total_weight",
+  "weight_uom",
+  "quantity_per_bundle",
+  "total_bundles"
+ ]
+}

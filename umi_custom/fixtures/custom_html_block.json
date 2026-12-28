@@ -1,0 +1,17 @@
+[
+ {
+  "name": "ZATCA Workspace - Feedback and Link Section",
+  "owner": "Administrator",
+  "creation": "2025-09-24 16:43:58.693949",
+  "modified": "2025-09-24 16:43:58.693949",
+  "modified_by": "Administrator",
+  "docstatus": 0,
+  "idx": 0,
+  "private": 0,
+  "html": "\n                        <div>\n                            <div>\n                                <a href=\"javascript:void(0);\" onclick=\"ksa_compliance.feedback_dialog.show_feedback_dialog(__('Submit Feedback'));\" class=\"link-item\" style=\"font-weight: bold;\">\n                                Give Feedback <span style=\"margin-left: 0.25rem;\">📝</span>\n                                </a>\n                            </div>\n\n                            <div>\n                                <a href=\"https://lavaloon.com/contact-us\" target=\"_blank\" class=\"link-item\">\n                                LavaLoon Contact <span style=\"margin-left: 0.25rem;\">↗</span>\n                                </a>\n                            </div>\n                            <div>\n                                <a href=\"https://github.com/lavaloon-eg/ksa_compliance\" target=\"_blank\" class=\"link-item\">\n                                KSA Compliance GitHub <span style=\"margin-left: 0.25rem;\">↗</span>\n                                </a>\n                            </div>\n                            <div>\n                                <a href=\"https://lavaloon.com/wiki/E-INVOICE%20KSA%20(Zatca%20)\" target=\"_blank\" class=\"link-item\">\n                                ZATCA Wiki <span style=\"margin-left: 0.25rem;\">↗</span>\n                                </a>\n                            </div>\n                        </div>\n                    ",
+  "script": null,
+  "style": "\n                    .link-item {\n                        display: flex;\n                        text-decoration: none;\n                        font-size: var(--text-base);\n                        font-weight: var(--weight-regular);\n                        letter-spacing: 0.02em;\n                        color: var(--text-color);\n                        padding: 4px;\n                        margin-left: -4px;\n                        margin-bottom: 0px;\n                        border-radius: var(--border-radius-md);\n                        cursor: pointer;\n                    }\n                    .link-item:hover {\n                        color: var(--primary-color);\n                        text-decoration: none;\n                    }\n\n                    html[dir=\"rtl\"] ul {\n                        margin-right: 0px;\n                    }\n\n                    html[dir=\"rtl\"] .link-item {\n                        margin-left: 0px;\n                        margin-right: -4px;\n                    }\n                ",
+  "doctype": "Custom HTML Block",
+  "roles": []
+ }
+]

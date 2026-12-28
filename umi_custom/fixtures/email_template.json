@@ -1,0 +1,30 @@
+[
+ {
+  "name": "Document Approval Notification",
+  "owner": "Administrator",
+  "creation": "2025-10-07 17:27:07.049184",
+  "modified": "2025-10-07 17:27:07.049184",
+  "modified_by": "Administrator",
+  "docstatus": 0,
+  "idx": 0,
+  "subject": "{{ doc.doctype }} {{ doc.name }} Requires Your Approval",
+  "use_html": 1,
+  "response_html": "<p>Dear {{ recipient.full_name or \"Team\" }},</p>\n\n<p>The following document has been submitted and is pending your approval:</p>\n\n<table style=\"border-collapse: collapse; width: 100%; margin: 10px 0;\">\n  <tr>\n    <td style=\"border: 1px solid #ddd; padding: 8px;\"><strong>Document Type</strong></td>\n    <td style=\"border: 1px solid #ddd; padding: 8px;\">{{ doc.doctype }}</td>\n  </tr>\n  <tr>\n    <td style=\"border: 1px solid #ddd; padding: 8px;\"><strong>Document Name</strong></td>\n    <td style=\"border: 1px solid #ddd; padding: 8px;\">{{ doc.name }}</td>\n  </tr>\n  <tr>\n    <td style=\"border: 1px solid #ddd; padding: 8px;\"><strong>Created By</strong></td>\n    <td style=\"border: 1px solid #ddd; padding: 8px;\">{{ doc.owner }}</td>\n  </tr>\n  {% if doc.supplier_name %}\n  <tr>\n    <td style=\"border: 1px solid #ddd; padding: 8px;\"><strong>Supplier</strong></td>\n    <td style=\"border: 1px solid #ddd; padding: 8px;\">{{ doc.supplier_name }}</td>\n  </tr>\n  {% endif %}\n  {% if doc.customer_name %}\n  <tr>\n    <td style=\"border: 1px solid #ddd; padding: 8px;\"><strong>Customer</strong></td>\n    <td style=\"border: 1px solid #ddd; padding: 8px;\">{{ doc.customer_name }}</td>\n  </tr>\n  {% endif %}\n  {% if doc.grand_total %}\n  <tr>\n    <td style=\"border: 1px solid #ddd; padding: 8px;\"><strong>Total Amount</strong></td>\n    <td style=\"border: 1px solid #ddd; padding: 8px;\">{{ doc.get_formatted('grand_total') }} {{ doc.currency or \"\" }}</td>\n  </tr>\n  {% endif %}\n</table>\n\n<p>\nYou can review and approve the document by clicking the link below:\n</p>\n\n<p>\n  <a href=\"{{ frappe.utils.get_url_to_form(doc.doctype, doc.name) }}\" \n     style=\"background-color: #4CAF50; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px;\">\n    View Document\n  </a>\n</p>\n\n<p style=\"margin-top: 20px;\">\nRegards,<br>\n<strong>{{ frappe.db.get_single_value('System Settings', 'app_name') or \"ERP System\" }}</strong>\n</p>",
+  "response": null,
+  "doctype": "Email Template"
+ },
+ {
+  "name": "Dispatch Notification",
+  "owner": "Administrator",
+  "creation": "2025-07-28 12:27:36.465762",
+  "modified": "2025-07-28 12:27:36.465762",
+  "modified_by": "Administrator",
+  "docstatus": 0,
+  "idx": 0,
+  "subject": "Your order is out for delivery!",
+  "use_html": 0,
+  "response_html": null,
+  "response": "<h1>Dispatch Notification</h1>\n<h3>Details:</h3>\n<table class=\"table table-bordered small\" style=\"max-width: 500px;\">\n    <tbody>\n        <tr>\n            <td>Customer's Name</td>\n            <td>{{ customer }}</td>\n        </tr>\n        <tr>\n            <td>Contact's Name</td>\n            <td>{{ first_name }} {{ last_name }}</td>\n        </tr>\n        <tr>\n            <td>Address Name</td>\n            <td>{{ address }}</td>\n        </tr>\n        <tr>\n            <td>Address Details</td>\n            <td>{{ customer_address }}</td>\n        </tr>\n        <tr>\n            <td>Order Number</td>\n            <td>{{ delivery_note }}</td>\n        </tr>\n        <tr>\n            <td>Order Total</td>\n            <td>{{ grand_total }}</td>\n        </tr>\n        <tr>\n            <td>Departure Time</td>\n            <td>{{ departure_time }}</td>\n        </tr>\n        <tr>\n            <td>Estimated Arrival</td>\n            <td>{{ estimated_arrival }}</td>\n        </tr>\n        <tr>\n            <td>Driver's Name</td>\n            <td>{{ driver_name }}</td>\n        </tr>\n        <tr>\n            <td>Driver's Number</td>\n            <td>{{ cell_number }}</td>\n        </tr>\n        <tr>\n            <td>Vehicle Number</td>\n            <td>{{ vehicle }}</td>\n        </tr>\n    </tbody>\n</table>\n",
+  "doctype": "Email Template"
+ }
+]

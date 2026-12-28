@@ -1,0 +1,69 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-10-09 16:19:50.713735",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_2",
+  "load_data",
+  "column_break_1",
+  "replace_data",
+  "section_break_7csf",
+  "mappings"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "load_data",
+   "fieldtype": "Button",
+   "label": "Load data from file again"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "replace_data",
+   "fieldtype": "Button",
+   "label": "Replace Data"
+  },
+  {
+   "fieldname": "section_break_7csf",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "mappings",
+   "fieldtype": "Table",
+   "options": "Cashflow Account Mapping Row"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2025-10-09 16:23:10.002795",
+ "modified_by": "Administrator",
+ "module": "UMI Custom",
+ "name": "Cash Flow Mapper",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

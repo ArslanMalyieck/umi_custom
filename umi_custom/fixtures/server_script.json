@@ -1,0 +1,25 @@
+[
+ {
+  "name": "DocType Event",
+  "owner": "Administrator",
+  "creation": "2025-09-01 10:45:30.165263",
+  "modified": "2025-09-01 13:10:20.431634",
+  "modified_by": "Administrator",
+  "docstatus": 0,
+  "idx": 0,
+  "script_type": "DocType Event",
+  "reference_doctype": "Purchase Receipt",
+  "event_frequency": "All",
+  "cron_format": null,
+  "doctype_event": "After Save",
+  "api_method": null,
+  "allow_guest": 0,
+  "module": "Stock",
+  "disabled": 1,
+  "script": "def send_workflow_system_notification(doc, method=None):\r\n    # Skip if no workflow state\r\n    if not getattr(doc, \"workflow_state\", None):\r\n        return\r\n\r\n    # Get active workflow for this doctype\r\n    workflow = frappe.get_all(\r\n        \"Workflow\",\r\n        filters={\"document_type\": doc.doctype, \"is_active\": 1},\r\n        fields=[\"name\"],\r\n        limit=1\r\n    )\r\n    if not workflow:\r\n        return\r\n\r\n    workflow = frappe.get_doc(\"Workflow\", workflow[0].name)\r\n\r\n    # Find transitions starting from the current state\r\n    transitions = [t for t in workflow.transitions if t.state == doc.workflow_state]\r\n    if not transitions:\r\n        return\r\n\r\n    # Collect next allowed roles\r\n    next_roles = {t.allowed for t in transitions if t.allowed}\r\n    if not next_roles:\r\n        return\r\n\r\n    # Find users for those roles\r\n    recipients = []\r\n    for role in next_roles:\r\n        users = frappe.get_all(\r\n            \"Has Role\",\r\n            filters={\"role\": role},\r\n            fields=[\"parent\"]\r\n        )\r\n        for u in users:\r\n            if u.parent not in recipients:\r\n                recipients.append(u.parent)\r\n\r\n    # Remove actor (the person who just updated workflow)\r\n    if doc.modified_by in recipients:\r\n        recipients.remove(doc.modified_by)\r\n\r\n    if not recipients:\r\n        return\r\n\r\n    # Notification title & message\r\n    subject = f\"{doc.doctype} {doc.name} moved to {doc.workflow_state}\"\r\n    message = f\"\"\"\r\n    Hello {doc.owner},\r\n\r\n    The document {doc.name} has moved to state: {doc.workflow_state}.\r\n\r\n    Please take the next action.\r\n\r\n    Link: {doc.get_url()}\r\n    \"\"\"\r\n\r\n    # Create system notification\r\n    log = frappe.get_doc({\r\n        \"doctype\": \"Notification Log\",\r\n        \"subject\": subject,\r\n        \"email_content\": message,\r\n        \"for_document\": doc.name,\r\n        \"for_doctype\": doc.doctype,\r\n        \"type\": \"Alert\",\r\n        \"document_type\": doc.doctype,\r\n        \"document_name\": doc.name,\r\n        \"recipients\": [{\"receiver\": u} for u in recipients],\r\n    })\r\n    log.insert(ignore_permissions=True)\r\n",
+  "enable_rate_limit": 0,
+  "rate_limit_count": 5,
+  "rate_limit_seconds": 86400,
+  "doctype": "Server Script"
+ }
+]

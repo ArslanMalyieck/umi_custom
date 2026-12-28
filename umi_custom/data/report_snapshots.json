@@ -1,0 +1,399 @@
+{
+ "Trial Balance (Simple)": {
+  "name": "Trial Balance (Simple)",
+  "report_name": "Trial Balance (Simple)",
+  "ref_doctype": "GL Entry",
+  "reference_report": null,
+  "is_standard": "Yes",
+  "module": "Accounts",
+  "report_type": "Query Report",
+  "letter_head": null,
+  "add_total_row": 1,
+  "disabled": 0,
+  "prepared_report": 0,
+  "add_translate_data": 0,
+  "timeout": 0,
+  "query": "select fiscal_year as \"Fiscal Year:Data:80\",\n\tcompany as \"Company:Data:220\",\n\tposting_date as \"Posting Date:Date:100\",\n\taccount as \"Account:Data:380\",\n\tsum(debit) as \"Debit:Currency:140\",\n\tsum(credit) as \"Credit:Currency:140\",\n\tfinance_book as \"Finance Book:Link/Finance Book:140\"\nfrom `tabGL Entry`\nwhere is_cancelled = 0 and company = %(company)s\ngroup by fiscal_year, company, posting_date, account\norder by fiscal_year, company, posting_date, account",
+  "report_script": null,
+  "javascript": null,
+  "json": null,
+  "doctype": "Report",
+  "columns": [],
+  "roles": [
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Auditor"
+   }
+  ],
+  "filters": [
+   {
+    "label": "Company",
+    "fieldtype": "Link",
+    "fieldname": "company",
+    "mandatory": 1,
+    "wildcard_filter": 0,
+    "options": "Company",
+    "default": null
+   }
+  ]
+ },
+ "Sales Partners Commission": {
+  "name": "Sales Partners Commission",
+  "report_name": "Sales Partners Commission",
+  "ref_doctype": "Sales Invoice",
+  "reference_report": null,
+  "is_standard": "Yes",
+  "module": "Accounts",
+  "report_type": "Query Report",
+  "letter_head": null,
+  "add_total_row": 0,
+  "disabled": 0,
+  "prepared_report": 0,
+  "add_translate_data": 0,
+  "timeout": 0,
+  "query": "SELECT\n   sales_partner as \"Sales Partner:Link / Sales Partner:220\",\n   sum(base_net_total) as \"Invoiced Amount (Excl. Tax):Currency:220\",\n   sum(amount_eligible_for_commission) as \"Amount Eligible for Commission:Currency:220\",\n   sum(total_commission) as \"Total Commission:Currency:170\",\n   sum(total_commission)*100 / sum(amount_eligible_for_commission) as \"Average Commission Rate:Percent:220\"\nFROM\n   (\n      SELECT\n         sales_partner,\n         base_net_total,\n         total_commission,\n         amount_eligible_for_commission\n      FROM\n         `tabSales Invoice` \n      WHERE\n         docstatus = 1\n         AND IFNULL(base_net_total, 0) > 0\n         AND IFNULL(total_commission, 0) > 0\n\n      UNION ALL\n\n      SELECT\n         sales_partner,\n         base_net_total,\n         total_commission,\n         amount_eligible_for_commission\n      FROM\n         `tabPOS Invoice`\n      WHERE\n         docstatus = 1\n         AND IFNULL(base_net_total, 0) > 0\n         AND IFNULL(total_commission, 0) > 0\n   ) AS sub\nGROUP BY\n   sales_partner\nORDER BY\n   \"Total Commission:Currency:120\"",
+  "report_script": null,
+  "javascript": null,
+  "json": null,
+  "doctype": "Report",
+  "columns": [],
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   }
+  ],
+  "filters": []
+ },
+ "BS": {
+  "name": "BS",
+  "report_name": "BS",
+  "ref_doctype": "GL Entry",
+  "reference_report": null,
+  "is_standard": "Yes",
+  "module": "Accounts",
+  "report_type": "Script Report",
+  "letter_head": null,
+  "add_total_row": 0,
+  "disabled": 0,
+  "prepared_report": 0,
+  "add_translate_data": 0,
+  "timeout": 0,
+  "query": null,
+  "report_script": null,
+  "javascript": null,
+  "json": null,
+  "doctype": "Report",
+  "columns": [],
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Auditor"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Admin Without Submit"
+   }
+  ],
+  "filters": []
+ },
+ "Cash And Bank": {
+  "name": "Cash And Bank",
+  "report_name": "Cash And Bank",
+  "ref_doctype": "GL Entry",
+  "reference_report": null,
+  "is_standard": "Yes",
+  "module": "Accounts",
+  "report_type": "Script Report",
+  "letter_head": null,
+  "add_total_row": 0,
+  "disabled": 0,
+  "prepared_report": 0,
+  "add_translate_data": 0,
+  "timeout": 0,
+  "query": null,
+  "report_script": null,
+  "javascript": null,
+  "json": null,
+  "doctype": "Report",
+  "columns": [],
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Auditor"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Admin Without Submit"
+   }
+  ],
+  "filters": []
+ },
+ "Income Statement": {
+  "name": "Income Statement",
+  "report_name": "Income Statement",
+  "ref_doctype": "GL Entry",
+  "reference_report": null,
+  "is_standard": "Yes",
+  "module": "Accounts",
+  "report_type": "Script Report",
+  "letter_head": null,
+  "add_total_row": 0,
+  "disabled": 0,
+  "prepared_report": 0,
+  "add_translate_data": 0,
+  "timeout": 0,
+  "query": null,
+  "report_script": null,
+  "javascript": null,
+  "json": null,
+  "doctype": "Report",
+  "columns": [],
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Auditor"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Admin Without Submit"
+   }
+  ],
+  "filters": []
+ },
+ "LCV Stock Ledger": {
+  "name": "LCV Stock Ledger",
+  "report_name": "LCV Stock Ledger",
+  "ref_doctype": "Stock Ledger Entry",
+  "reference_report": null,
+  "is_standard": "Yes",
+  "module": "Stock",
+  "report_type": "Script Report",
+  "letter_head": null,
+  "add_total_row": 0,
+  "disabled": 0,
+  "prepared_report": 0,
+  "add_translate_data": 0,
+  "timeout": 0,
+  "query": null,
+  "report_script": null,
+  "javascript": null,
+  "json": null,
+  "doctype": "Report",
+  "columns": [],
+  "roles": [
+   {
+    "role": "Stock User"
+   },
+   {
+    "role": "Accounts Manager"
+   }
+  ],
+  "filters": []
+ },
+ "Project Gross Margin": {
+  "name": "Project Gross Margin",
+  "report_name": "Project Gross Margin",
+  "ref_doctype": "GL Entry",
+  "reference_report": null,
+  "is_standard": "Yes",
+  "module": "Accounts",
+  "report_type": "Script Report",
+  "letter_head": null,
+  "add_total_row": 0,
+  "disabled": 0,
+  "prepared_report": 0,
+  "add_translate_data": 0,
+  "timeout": 0,
+  "query": null,
+  "report_script": null,
+  "javascript": null,
+  "json": null,
+  "doctype": "Report",
+  "columns": [],
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Auditor"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Admin Without Submit"
+   }
+  ],
+  "filters": []
+ },
+ "Project Wise Gross Profit": {
+  "name": "Project Wise Gross Profit",
+  "report_name": "Project Wise Gross Profit",
+  "ref_doctype": "GL Entry",
+  "reference_report": null,
+  "is_standard": "Yes",
+  "module": "Accounts",
+  "report_type": "Script Report",
+  "letter_head": null,
+  "add_total_row": 0,
+  "disabled": 0,
+  "prepared_report": 0,
+  "add_translate_data": 0,
+  "timeout": 0,
+  "query": null,
+  "report_script": null,
+  "javascript": null,
+  "json": null,
+  "doctype": "Report",
+  "columns": [],
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Auditor"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Admin Without Submit"
+   }
+  ],
+  "filters": []
+ },
+ "Purchase & Payment Report": {
+  "name": "Purchase & Payment Report",
+  "report_name": "Purchase & Payment Report",
+  "ref_doctype": "Purchase Invoice",
+  "reference_report": null,
+  "is_standard": "Yes",
+  "module": "Accounts",
+  "report_type": "Script Report",
+  "letter_head": null,
+  "add_total_row": 1,
+  "disabled": 0,
+  "prepared_report": 0,
+  "add_translate_data": 0,
+  "timeout": 0,
+  "query": null,
+  "report_script": null,
+  "javascript": null,
+  "json": null,
+  "doctype": "Report",
+  "columns": [],
+  "roles": [
+   {
+    "role": "Purchase User"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Auditor"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Admin Without Submit"
+   }
+  ],
+  "filters": []
+ },
+ "Sales & Collections": {
+  "name": "Sales & Collections",
+  "report_name": "Sales & Collections",
+  "ref_doctype": "Sales Invoice",
+  "reference_report": null,
+  "is_standard": "Yes",
+  "module": "Accounts",
+  "report_type": "Script Report",
+  "letter_head": null,
+  "add_total_row": 0,
+  "disabled": 0,
+  "prepared_report": 0,
+  "add_translate_data": 0,
+  "timeout": 0,
+  "query": null,
+  "report_script": null,
+  "javascript": null,
+  "json": null,
+  "doctype": "Report",
+  "columns": [],
+  "roles": [
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Sales User"
+   },
+   {
+    "role": "System Manager"
+   },
+   {
+    "role": "Admin Without Submit"
+   },
+   {
+    "role": "Employee Self Service"
+   }
+  ],
+  "filters": []
+ },
+ "Villa Test": {
+  "name": "Villa Test",
+  "report_name": "Villa Test",
+  "ref_doctype": "GL Entry",
+  "reference_report": null,
+  "is_standard": "Yes",
+  "module": "Accounts",
+  "report_type": "Script Report",
+  "letter_head": "Zhengmao",
+  "add_total_row": 0,
+  "disabled": 0,
+  "prepared_report": 0,
+  "add_translate_data": 0,
+  "timeout": 0,
+  "query": null,
+  "report_script": null,
+  "javascript": null,
+  "json": null,
+  "doctype": "Report",
+  "columns": [],
+  "roles": [
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Auditor"
+   }
+  ],
+  "filters": []
+ }
+}

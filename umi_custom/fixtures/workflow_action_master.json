@@ -1,0 +1,68 @@
+[
+ {
+  "name": "Direct Rejection",
+  "owner": "Administrator",
+  "creation": "2025-09-01 10:10:44.164966",
+  "modified": "2025-09-01 10:10:44.164966",
+  "modified_by": "Administrator",
+  "docstatus": 0,
+  "idx": 5,
+  "workflow_action_name": "Direct Rejection",
+  "doctype": "Workflow Action Master"
+ },
+ {
+  "name": "Direct Approval",
+  "owner": "Administrator",
+  "creation": "2025-09-01 10:07:32.999252",
+  "modified": "2025-09-01 10:07:32.999252",
+  "modified_by": "Administrator",
+  "docstatus": 0,
+  "idx": 8,
+  "workflow_action_name": "Direct Approval",
+  "doctype": "Workflow Action Master"
+ },
+ {
+  "name": "Send For Approval",
+  "owner": "Administrator",
+  "creation": "2025-08-20 14:38:43.948236",
+  "modified": "2025-08-20 14:38:43.948236",
+  "modified_by": "Administrator",
+  "docstatus": 0,
+  "idx": 12,
+  "workflow_action_name": "Send For Approval",
+  "doctype": "Workflow Action Master"
+ },
+ {
+  "name": "Review",
+  "owner": "Administrator",
+  "creation": "2025-07-28 13:16:58.740465",
+  "modified": "2025-07-28 13:16:58.740465",
+  "modified_by": "Administrator",
+  "docstatus": 0,
+  "idx": 49,
+  "workflow_action_name": "Review",
+  "doctype": "Workflow Action Master"
+ },
+ {
+  "name": "Reject",
+  "owner": "Administrator",
+  "creation": "2025-07-28 13:16:58.737898",
+  "modified": "2025-07-28 13:16:58.737898",
+  "modified_by": "Administrator",
+  "docstatus": 0,
+  "idx": 42,
+  "workflow_action_name": "Reject",
+  "doctype": "Workflow Action Master"
+ },
+ {
+  "name": "Approve",
+  "owner": "Administrator",
+  "creation": "2025-07-28 13:16:58.735703",
+  "modified": "2025-07-28 13:16:58.735703",
+  "modified_by": "Administrator",
+  "docstatus": 0,
+  "idx": 51,
+  "workflow_action_name": "Approve",
+  "doctype": "Workflow Action Master"
+ }
+]

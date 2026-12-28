@@ -1,0 +1,17 @@
+[
+ {
+  "name": "Balance Payment",
+  "creation": "2025-07-31 11:43:08.640908",
+  "modified": "2025-07-31 11:43:08.640908",
+  "modified_by": "malikarslan000009@gmail.com",
+  "owner": "malikarslan000009@gmail.com",
+  "docstatus": 0,
+  "idx": 0,
+  "title": "Balance Payment",
+  "disabled": 0,
+  "selling": 1,
+  "buying": 1,
+  "terms": "<div class=\"ql-editor read-mode\"><p><br></p></div>",
+  "doctype": "Terms and Conditions"
+ }
+]
