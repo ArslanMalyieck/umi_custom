@@ -216,6 +216,25 @@ def sync_standard_report_snapshots():
 			)
 
 
+def sync_client_scripts():
+	path = os.path.join(FIXTURES_DIR, "client_script.json")
+	if not os.path.exists(path):
+		return
+	for row in _load_json(path):
+		name = row.get("name")
+		if not name or not frappe.db.exists("Client Script", name):
+			continue
+		values = {
+			"script": row.get("script") or "",
+			"enabled": row.get("enabled") or 0,
+		}
+		if row.get("dt"):
+			values["dt"] = row.get("dt")
+		if row.get("view"):
+			values["view"] = row.get("view")
+		frappe.db.set_value("Client Script", name, values, update_modified=False)
+
+
 def dedupe_custom_docperms():
 	path = os.path.join(FIXTURES_DIR, "custom_docperm.json")
 	fixture_names = set()
@@ -253,6 +272,7 @@ def _apply_all():
 		sync_standard_report_overrides()
 		sync_standard_workspace_and_dashboard()
 		sync_standard_report_snapshots()
+		sync_client_scripts()
 		dedupe_custom_docperms()
 		from umi_custom.overrides.ksa import apply_ksa_cancel_patch
 
