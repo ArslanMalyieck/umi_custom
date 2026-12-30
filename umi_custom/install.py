@@ -233,6 +233,9 @@ def sync_client_scripts():
 		if row.get("view"):
 			values["view"] = row.get("view")
 		frappe.db.set_value("Client Script", name, values, update_modified=False)
+	for name in ("custom btn", "Tickets Snchronize"):
+		if frappe.db.exists("Client Script", name):
+			frappe.db.delete("Client Script", name)
 
 
 def dedupe_custom_docperms():
